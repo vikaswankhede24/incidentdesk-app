@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Shield } from "lucide-react";
 import { LoginForm } from "@/components/login-form";
 
@@ -15,7 +16,13 @@ export default function LoginPage() {
           </div>
         </div>
         <LoginForm />
-        <p className="mt-6 text-xs text-slate-400">
+        <p className="mt-6 text-sm text-slate-500">
+          New here?{" "}
+          <Link href="/signup" className="font-medium text-emerald-600 hover:text-emerald-700">
+            Create an account
+          </Link>
+        </p>
+        <p className="mt-3 text-xs text-slate-400">
           Demo account: jane.d@incidentdesk.com / password123
         </p>
       </div>

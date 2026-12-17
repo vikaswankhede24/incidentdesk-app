@@ -6,7 +6,9 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isPublic =
     pathname === "/login" ||
+    pathname === "/signup" ||
     pathname.startsWith("/api/auth/login") ||
+    pathname.startsWith("/api/auth/signup") ||
     pathname.startsWith("/_next") ||
     pathname === "/favicon.ico";
 
@@ -22,7 +24,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (userId && pathname === "/login") {
+  if (userId && (pathname === "/login" || pathname === "/signup")) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     url.search = "";
