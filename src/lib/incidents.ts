@@ -62,11 +62,9 @@ export async function listIncidents(filters: IncidentFilters = {}) {
   else if (filters.ownerId) where.ownerId = filters.ownerId;
 
   if (filters.q) {
-    where.OR = [
-      { title: { contains: filters.q } },
-      { number: { contains: filters.q } },
-      { description: { contains: filters.q } },
-    ];
+    // MongoDB string filters are case-sensitive unless told otherwise.
+    const match = { contains: filters.q, mode: "insensitive" };
+    where.OR = [{ title: match }, { number: match }, { description: match }];
   }
 
   const [items, total] = await Promise.all([

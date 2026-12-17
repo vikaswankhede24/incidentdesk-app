@@ -180,8 +180,11 @@ async function main() {
     },
   ];
 
+  // MongoDB: store empty fields as explicit null so null filters can match them.
+  const empty = { ownerId: null, acknowledgedAt: null, resolvedAt: null };
+
   for (const incident of featured) {
-    await prisma.incident.create({ data: incident });
+    await prisma.incident.create({ data: { ...empty, ...incident } });
   }
 
   const extraOpen = [
@@ -198,6 +201,7 @@ async function main() {
   for (const [number, title, severity, service, ownerId] of extraOpen) {
     await prisma.incident.create({
       data: {
+        ...empty,
         number,
         title,
         description: `${title} — auto-seeded active incident.`,
@@ -227,6 +231,7 @@ async function main() {
     const resolvedAt = ago(20 + Number(number.slice(-2)));
     await prisma.incident.create({
       data: {
+        ...empty,
         number,
         title,
         description: `${title} — resolved today.`,
@@ -291,6 +296,7 @@ async function main() {
   for (const incident of archive) {
     await prisma.incident.create({
       data: {
+        ...empty,
         ...incident,
         reporterId: "emma",
       },

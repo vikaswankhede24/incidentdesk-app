@@ -1,6 +1,6 @@
 # IncidentDesk
 
-Full-stack incident response console generated from the Superdesign IncidentDesk Overview canvas. Next.js App Router UI plus a REST API and SQLite database.
+Full-stack incident response console generated from the Superdesign IncidentDesk Overview canvas. Next.js App Router UI plus a REST API and a MongoDB (Atlas) database via Prisma.
 
 ## Screens
 
@@ -17,12 +17,19 @@ Full-stack incident response console generated from the Superdesign IncidentDesk
 ```bash
 cd incidentdesk-app
 npm install
-cp .env.example .env   # then set AUTH_SECRET to a long random value
+cp .env.example .env   # then set DATABASE_URL (MongoDB Atlas) and AUTH_SECRET
 npx prisma generate
-npx prisma db push
+npx prisma db push     # creates collections and unique indexes in MongoDB
 npx tsx prisma/seed.ts
 npm run dev
 ```
+
+### MongoDB Atlas notes
+
+- Create a free cluster at https://cloud.mongodb.com, add a database user, and allow your IP under Network Access.
+- Put the connection string in `.env` as `DATABASE_URL`, with the database name `/incidentdesk` before the `?`.
+- URL-encode special characters in the password (for example `@` becomes `%40`).
+- Prisma needs a replica set for writes, which Atlas provides. A plain local `mongod` will not work unless it is started as a replica set.
 
 Open [http://localhost:3000](http://localhost:3000).
 

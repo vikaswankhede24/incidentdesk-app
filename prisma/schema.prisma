@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id             String           @id
+  id             String           @id @map("_id")
   email          String           @unique
   passwordHash   String
   name           String
@@ -25,7 +25,7 @@ model User {
 }
 
 model Incident {
-  id                 String            @id @default(cuid())
+  id                 String            @id @default(cuid()) @map("_id")
   number             String            @unique
   title              String
   description        String
@@ -46,7 +46,7 @@ model Incident {
 }
 
 model IncidentUpdate {
-  id         String   @id @default(cuid())
+  id         String   @id @default(cuid()) @map("_id")
   incidentId String
   type       String
   body       String
@@ -57,7 +57,7 @@ model IncidentUpdate {
 }
 
 model OnCallSlot {
-  id     String   @id @default(cuid())
+  id     String   @id @default(cuid()) @map("_id")
   date   DateTime
   label  String
   userId String
@@ -65,7 +65,7 @@ model OnCallSlot {
 }
 
 model EscalationPolicy {
-  id          String @id @default(cuid())
+  id          String @id @default(cuid()) @map("_id")
   name        String
   status      String
   description String
@@ -73,7 +73,7 @@ model EscalationPolicy {
 }
 
 model AlertChannel {
-  id       String  @id @default(cuid())
+  id       String  @id @default(cuid()) @map("_id")
   type     String
   value    String
   label    String
@@ -82,7 +82,7 @@ model AlertChannel {
 }
 
 model Setting {
-  id                 String   @id @default("default")
+  id                 String   @id @default("default") @map("_id")
   emailAlerts        Boolean  @default(true)
   smsAlerts          Boolean  @default(false)
   incidentTypes      String   @default("ALL")
