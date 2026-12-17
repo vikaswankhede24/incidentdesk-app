@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String           @id
+  email          String           @unique
+  passwordHash   String
+  name           String
+  role           String
+  initials       String
+  slackHandle    String
+  timezone       String
+  availability   String
+  phone          String?
+  createdIncidents Incident[]     @relation("ReportedBy")
+  ownedIncidents   Incident[]     @relation("OwnedBy")
+  updates          IncidentUpdate[]
+  onCallSlots      OnCallSlot[]
+}
+
+model Incident {
+  id                 String            @id @default(cuid())
+  number             String            @unique
+  title              String
+  description        String
+  status             String
+  severity           String
+  service            String
+  affectedUsersPerMin Int?
+  slackChannel       String?
+  zoomBridge         String?
+  createdAt          DateTime          @default(now())
+  acknowledgedAt     DateTime?
+  resolvedAt         DateTime?
+  ownerId            String?
+  reporterId         String
+  owner              User?             @relation("OwnedBy", fields: [ownerId], references: [id])
+  reporter           User              @relation("ReportedBy", fields: [reporterId], references: [id])
+  updates            IncidentUpdate[]
+}
+
+model IncidentUpdate {
+  id         String   @id @default(cuid())
+  incidentId String
+  type       String
+  body       String
+  createdAt  DateTime @default(now())
+  authorId   String?
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  author     User?    @relation(fields: [authorId], references: [id])
+}
+
+model OnCallSlot {
+  id     String   @id @default(cuid())
+  date   DateTime
+  label  String
+  userId String
+  user   User     @relation(fields: [userId], references: [id])
+}
+
+model EscalationPolicy {
+  id          String @id @default(cuid())
+  name        String
+  status      String
+  description String
+  steps       String
+}
+
+model AlertChannel {
+  id       String  @id @default(cuid())
+  type     String
+  value    String
+  label    String
+  verified Boolean @default(true)
+  primary  Boolean @default(false)
+}
+
+model Setting {
+  id                 String   @id @default("default")
+  emailAlerts        Boolean  @default(true)
+  smsAlerts          Boolean  @default(false)
+  incidentTypes      String   @default("ALL")
+  slackConnected     Boolean  @default(true)
+  slackWorkspace     String   @default("Acme Corp Workspace")
+  slackAuthorizedBy  String   @default("Jane Doe")
+  slackAuthorizedAt  DateTime
+  defaultChannel     String   @default("#incidents-alerts")
+  criticalMentions   String   @default("@here")
+  zoomDefaultUrl     String   @default("https://zoom.us/j/incidentdesk")
+}
