@@ -17,6 +17,28 @@ Full-stack incident response console built on the **MERN** stack (**MongoDB + Mo
 - Team members and on-call schedule (`/team`)
 - Team settings — notifications, Slack/Zoom integrations, escalation policies, alert channels (`/settings`)
 
+## Screenshots
+
+### Overview
+
+![Overview dashboard](docs/screenshots/overview.png)
+
+### Incidents
+
+![Incidents list with filters](docs/screenshots/incidents.png)
+
+### Resolution Log
+
+![Resolution log](docs/screenshots/resolution-log.png)
+
+### Team
+
+![Team members and on-call](docs/screenshots/team.png)
+
+### Report Incident
+
+![Report new incident form](docs/screenshots/report-incident.png)
+
 ## Setup
 
 ```bash
