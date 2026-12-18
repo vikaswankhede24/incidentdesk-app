@@ -44,7 +44,7 @@ When `client/dist` exists, Express serves the built React app and all `/api/*` e
 
 All routes except `POST /api/auth/login` and `POST /api/auth/signup` require the session cookie.
 
-- `POST /api/auth/signup` `{ name, email, password }`
+- `POST /api/auth/signup` `{ name, email, password }` (public, password min 8 characters, signs the user in)
 - `POST /api/auth/login` `{ email, password }`
 - `POST /api/auth/logout`
 - `GET /api/auth/me`
